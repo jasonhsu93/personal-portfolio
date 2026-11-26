@@ -1,19 +1,20 @@
 {
   "files": {
-    "main.css": "/static/css/main.27f04490.css",
-    "main.js": "/static/js/main.3d672283.js",
+    "main.css": "/static/css/main.4fd42b2b.css",
+    "main.js": "/static/js/main.878f67af.js",
     "static/js/453.676b9ed8.chunk.js": "/static/js/453.676b9ed8.chunk.js",
     "static/media/New Profile Picture.JPG": "/static/media/New Profile Picture.e1468690e9bd528c520b.JPG",
     "static/media/CentraNo2-Bold.ttf": "/static/media/CentraNo2-Bold.2faff7f7d3fc92a2fcd9.ttf",
     "static/media/CentraNo2-Medium.ttf": "/static/media/CentraNo2-Medium.f94be5b326d78bb32b95.ttf",
     "static/media/CentraNo2-Book.ttf": "/static/media/CentraNo2-Book.2b143fa4b734a3584043.ttf",
+    "static/media/ubc-logo.svg": "/static/media/ubc-logo.47abb8ce20fec1e302df9e58f8417d61.svg",
     "index.html": "/index.html",
-    "main.27f04490.css.map": "/static/css/main.27f04490.css.map",
-    "main.3d672283.js.map": "/static/js/main.3d672283.js.map",
+    "main.4fd42b2b.css.map": "/static/css/main.4fd42b2b.css.map",
+    "main.878f67af.js.map": "/static/js/main.878f67af.js.map",
     "453.676b9ed8.chunk.js.map": "/static/js/453.676b9ed8.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.27f04490.css",
-    "static/js/main.3d672283.js"
+    "static/css/main.4fd42b2b.css",
+    "static/js/main.878f67af.js"
   ]
 }
