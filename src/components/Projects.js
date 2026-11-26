@@ -1,47 +1,7 @@
-export const Projects = () => {
-  const featured = {
-    label: "Featured Project",
-    title: "BasketBot",
-    description:
-      "🏆 Winner of ProduHacks 2024 (1st / 30 teams). An automatic basketball scorekeeper using computer vision + speech recognition with sub‑16ms tracking latency.",
-    tags: ["Python", "OpenCV", "PyAudio", "TensorFlow"],
-    primaryCta: {
-      label: "View GitHub",
-      href: "https://github.com/04christopher/basketbot",
-    },
-    secondaryCta: {
-      label: "Email Me",
-      href: "mailto:jasonhsubusiness@gmail.com",
-    },
-  };
+import { otherProjects, profile } from "../data/resume";
+import { InteractiveShowcase } from "./InteractiveShowcase";
 
-  const projects = [
-    {
-      title: "RoboRacer",
-      description:
-        "1st place autonomous racing stack for NVIDIA Jetson F1TENTH with PID control + safety stops; fine-tuned a YOLOv11s traffic-sign model (1,000+ images) for ~85% real-time accuracy.",
-      tags: ["Python", "C++", "ROS", "YOLO", "OpenCV", "PyTorch", "NumPy"],
-      href: "https://github.com/abhiverma13/RoboRacer",
-      linkLabel: "GitHub",
-    },
-    {
-      title: "MemoSpace",
-      description:
-        "iOS AR app that captures real environments as 3D-mapped points and anchors notes in-world; implemented depth + RGB world-point reconstruction with filtering + deduplication to cut scan noise by ~50%.",
-      tags: ["Swift", "ARKit", "RealityKit", "SceneKit", "Xcode"],
-      href: "https://github.com/stovetopman/nw2026",
-      linkLabel: "GitHub",
-    },
-    {
-      title: "CarbonWise",
-      description:
-        "3rd / 16 teams for UX: Android app that scans barcodes and recommends greener alternatives; delivered product info under ~3s for 100,000+ food items with AWS backend + Firebase messaging.",
-      tags: ["Kotlin", "MongoDB", "ML Kit", "Firebase", "AWS"],
-      href: "https://drive.google.com/file/d/1kNyNmZe2dqOa0ifYqepZxrqfE_KoZr_6/view?usp=sharing",
-      linkLabel: "Design Doc",
-    },
-  ];
-
+export const Projects = ({ activeDemo, onChangeDemo }) => {
   return (
     <section
       className="section projectsSection"
@@ -51,65 +11,30 @@ export const Projects = () => {
       <div className="container">
         <header className="sectionHeader">
           <div>
-            <p className="eyebrow">02 / Selected projects</p>
+            <p className="eyebrow">02 / Projects &amp; Interactive Lab</p>
             <h2 className="sectionTitle" id="projects-title">
-              Ideas into reality.
+              Built to run in the real world.
             </h2>
           </div>
           <p className="sectionLead">
-            A few things I’ve built
+            Try interactive sims inspired by my work,
             <br />
-            across AR, robotics, and mobile.
+            or scan the builds below.
           </p>
         </header>
 
-        <div className="featuredProject">
-          <div className="featuredContent">
-            <p className="eyebrowOnDark">{featured.label}</p>
-            <h3 className="featuredTitle">{featured.title}</h3>
-            <p className="featuredDesc">{featured.description}</p>
+        <InteractiveShowcase
+          activeTab={activeDemo}
+          onChangeTab={onChangeDemo}
+        />
 
-            <div className="tagRow" aria-label="Featured project tech">
-              {featured.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="actions">
-              <a
-                className="btn btnPrimary"
-                href={featured.primaryCta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {featured.primaryCta.label}
-              </a>
-              <a className="btn btnSecondary" href={featured.secondaryCta.href}>
-                {featured.secondaryCta.label}
-              </a>
-            </div>
-          </div>
-          <div className="basketGraphic" aria-hidden="true">
-            <div className="courtLine" />
-            <div className="courtCircle" />
-            <div className="basketball">
-              <i />
-              <b />
-            </div>
-            <span>COMPUTER VISION × BASKETBALL</span>
-          </div>
-        </div>
-
-        <div className="projectsGrid" aria-label="Project list">
-          {projects.map((project, index) => (
+        <div className="projectsGrid" aria-label="Selected projects">
+          {otherProjects.map((project, index) => (
             <article key={project.title} className="projectCard">
-              <span className="projectNumber" aria-hidden="true">
-                0{index + 2} / BUILD
-              </span>
-              <div className="projectTitleRow">
-                <h3 className="projectTitle">{project.title}</h3>
+              <div className="projectMetaRow">
+                <span className="projectNumber" aria-hidden="true">
+                  0{index + 1} / {project.badge.toUpperCase()}
+                </span>
                 <a
                   className="projectLink"
                   aria-label={`${project.title} ${project.linkLabel}`}
@@ -120,7 +45,28 @@ export const Projects = () => {
                   {project.linkLabel} ↗
                 </a>
               </div>
+
+              <div className="projectTitleRow">
+                <h3 className="projectTitle">{project.title}</h3>
+                {project.demoId && (
+                  <button
+                    type="button"
+                    className="projectDemoPill"
+                    onClick={() => {
+                      onChangeDemo(project.demoId);
+                      const el = document.getElementById("interactive-lab");
+                      if (el)
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                  >
+                    Live Sim ↑
+                  </button>
+                )}
+              </div>
+
+              <p className="projectMetricLine">{project.metric}</p>
               <p className="projectDesc">{project.description}</p>
+
               <div className="projectTags" aria-label={`${project.title} tech`}>
                 {project.tags.map((tag) => (
                   <span key={tag} className="projectTag">
@@ -131,18 +77,26 @@ export const Projects = () => {
             </article>
           ))}
         </div>
-        <aside className="creatorNote" aria-label="Peezs tech review channel">
+
+        <aside
+          className="creatorNote"
+          id="creator"
+          aria-label="Peezs tech review channel"
+        >
           <div>
             <p className="eyebrow">Beyond the code</p>
             <h3>Peezs — Tech Review Channel</h3>
-            <p>Sharing my curiosity for technology through reviews.</p>
+            <p>
+              Hardware reviews, PC builds, and practical tech tutorials shared
+              with a global audience.
+            </p>
             <a
               className="textLink"
-              href="https://youtube.com/peezs"
+              href={profile.youtube}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit the channel ↗
+              Visit YouTube channel ↗
             </a>
           </div>
           <div className="creatorStats">

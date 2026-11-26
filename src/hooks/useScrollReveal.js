@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Animate on entry without hiding content while it waits to enter the viewport.
+// Subtle entrance reveal without hiding elements before intersection.
 export function useScrollReveal() {
   const rootRef = useRef(null);
 
@@ -9,11 +9,13 @@ export function useScrollReveal() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer;
     const animations = new Set();
+
     const stop = () => {
       observer?.disconnect();
-      animations.forEach((animation) => animation.cancel());
+      animations.forEach((a) => a.cancel());
       animations.clear();
     };
+
     const start = () => {
       stop();
       if (preference.matches || !rootRef.current) return;
@@ -22,25 +24,24 @@ export function useScrollReveal() {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             observer.unobserve(entry.target);
-            const animation = entry.target.animate(
+            const anim = entry.target.animate(
               [
-                { opacity: 0, translate: "0 16px" },
+                { opacity: 0, translate: "0 18px" },
                 { opacity: 1, translate: "0 0" },
               ],
-              { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+              { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
             );
-            animations.add(animation);
-            animation.onfinish = () => animations.delete(animation);
+            animations.add(anim);
+            anim.onfinish = () => animations.delete(anim);
           });
         },
-        { threshold: 0.08 },
+        { threshold: 0.08 }
       );
       rootRef.current
-        .querySelectorAll(
-          ".sectionHeader, .educationItem, .timelineItem, .featuredProject, .projectCard, .creatorNote, .stackGroup, .contactRow",
-        )
-        .forEach((element) => observer.observe(element));
+        .querySelectorAll(".sectionHead, .bentoCard")
+        .forEach((el) => observer.observe(el));
     };
+
     start();
     preference.addEventListener("change", start);
     return () => {

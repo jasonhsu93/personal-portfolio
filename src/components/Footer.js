@@ -1,4 +1,5 @@
 import { ArrowUpRight, ArrowUp } from "react-bootstrap-icons";
+import { profile } from "../data/resume";
 
 export const Footer = () => (
   <footer className="siteFooter" id="contact">
@@ -12,7 +13,7 @@ export const Footer = () => (
             <span>worth sharing.</span>
           </h2>
         </div>
-        <a className="contactLink" href="mailto:jasonhsubusiness@gmail.com">
+        <a className="contactLink" href={`mailto:${profile.email}`}>
           Say hello <ArrowUpRight aria-hidden="true" />
         </a>
       </div>
@@ -23,25 +24,24 @@ export const Footer = () => (
             src={`${process.env.PUBLIC_URL}/favicon.svg`}
             alt=""
           />
-          <span>Jason Hsu</span>
+          <span>{profile.name}</span>
         </a>
         <div className="footerLinks" aria-label="Social links">
-          <a href="mailto:jasonhsubusiness@gmail.com">
+          <a href={`mailto:${profile.email}`}>
             Email <ArrowUpRight aria-hidden="true" />
           </a>
           <a
-            href="https://www.linkedin.com/in/jasonhsu-/"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
             LinkedIn <ArrowUpRight aria-hidden="true" />
           </a>
-          <a
-            href="https://github.com/jasonhsu93"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
             GitHub <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a href={profile.youtube} target="_blank" rel="noopener noreferrer">
+            YouTube <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <a className="backToTop" href="#about">
@@ -49,7 +49,7 @@ export const Footer = () => (
         </a>
       </div>
       <p className="copyright">
-        © {new Date().getFullYear()} Jason Hsu · Made with curiosity.
+        © {new Date().getFullYear()} {profile.name} · Built with curiosity.
       </p>
     </div>
   </footer>

@@ -9,15 +9,15 @@ export const Skills = () => (
     <div className="container">
       <header className="sectionHeader">
         <div>
-          <p className="eyebrow">03 / Skills</p>
+          <p className="eyebrow">03 / Technical Skills</p>
           <h2 className="sectionTitle" id="skills-title">
-            The tools I work with.
+            The stack I build with.
           </h2>
         </div>
         <p className="sectionLead">
-          Across mobile, robotics,
+          From embedded &amp; robotics
           <br />
-          and the web.
+          to iOS, ML, and cloud web.
         </p>
       </header>
       <div className="stackGroups" aria-label="Technical skills">

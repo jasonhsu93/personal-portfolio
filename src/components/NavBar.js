@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { profile } from "../data/resume";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
@@ -47,7 +48,7 @@ export const NavBar = () => {
             src={`${process.env.PUBLIC_URL}/favicon.svg`}
             alt=""
           />
-          <span className="brandName">Jason Hsu</span>
+          <span className="brandName">{profile.name}</span>
         </a>
 
         <nav className="navLinks" aria-label="Primary navigation">
@@ -59,7 +60,7 @@ export const NavBar = () => {
         </nav>
 
         <div className="navActions">
-          <a className="navCta" href="mailto:jasonhsubusiness@gmail.com">
+          <a className="navCta" href={`mailto:${profile.email}`}>
             Let’s talk <span aria-hidden="true">↗</span>
           </a>
           <button
@@ -91,7 +92,7 @@ export const NavBar = () => {
           <div className="mobileMenuDivider" />
           <a
             className="mobileMenuLink"
-            href="https://www.linkedin.com/in/jasonhsu-/"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -99,16 +100,13 @@ export const NavBar = () => {
           </a>
           <a
             className="mobileMenuLink"
-            href="https://github.com/jasonhsu93"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub
           </a>
-          <a
-            className="mobileMenuLink"
-            href="mailto:jasonhsubusiness@gmail.com"
-          >
+          <a className="mobileMenuLink" href={`mailto:${profile.email}`}>
             Email
           </a>
         </div>
